@@ -12,6 +12,16 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ImportSecurityTest {
+    @Test fun rejectsUnsafeManifestPaths() {
+        listOf(".", "..", "../book", "/tmp", "pack/child", "").forEach {
+            assertFalse(ImportSecurity.isSafePackId(it))
+        }
+        listOf("..", "../voice.wav", "..\\voice.wav", "/voice.wav", "C:voice.wav").forEach {
+            assertFalse(ImportSecurity.isSafeVoiceFile(it))
+        }
+        assertTrue(ImportSecurity.isSafePackId("english-fp32"))
+        assertTrue(ImportSecurity.isSafeVoiceFile("my voice.wav"))
+    }
     private val root = Paths.get("/app-private/model-packs/.import-test")
 
     @Test

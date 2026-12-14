@@ -317,7 +317,11 @@ internal object ModelPackRepository {
         val voiceArray = json.optJSONArray("voices") ?: JSONArray()
         val voices = (0 until voiceArray.length()).map { index ->
             val item = voiceArray.getJSONObject(index)
-            PackVoice(item.getString("id"), item.getString("name"), item.getString("file"))
+            val file = item.getString("file")
+            require(ImportSecurity.isSafeVoiceFile(file)) { "Invalid voice file path" }
+            val id = item.getString("id")
+            require(id.isNotBlank() && "::" !in id) { "Invalid voice ID" }
+            PackVoice(id, item.getString("name"), file)
         }
         return ModelPack(
             id = sanitizeId(json.getString("id")),
@@ -457,7 +461,7 @@ internal object ModelPackRepository {
 
     private fun sanitizeId(raw: String): String {
         val id = raw.lowercase(Locale.ROOT).replace(Regex("[^a-z0-9._-]+"), "-").trim('-')
-        require(id.isNotBlank() && id == raw) { "Ungültige Paket-ID" }
+        require(ImportSecurity.isSafePackId(id) && id == raw) { "Ungültige Paket-ID" }
         return id
     }
 
