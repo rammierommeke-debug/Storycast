@@ -10,14 +10,14 @@
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@drawable/pocket_voice_hero"
-        android:label="@string/app_name"
+        android:label="StoryCast"
         android:roundIcon="@drawable/pocket_voice_hero"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="false">
         <service
             android:name=".PocketTtsService"
             android:exported="true"
-            android:label="@string/app_name"
+            android:label="StoryCast"
             android:permission="android.permission.BIND_TEXT_SERVICE">
             <intent-filter>
                 <action android:name="android.intent.action.TTS_SERVICE" />
@@ -28,17 +28,18 @@
         <!-- A real read-aloud destination also makes this package discoverable
              to TTS clients whose queries include SEND / text/plain (issue #28). -->
         <activity android:name=".ReadAloudActivity" android:exported="true"
-            android:label="@string/app_name">
+            android:label="StoryCast">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
+        <activity android:name=".StoryActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
+                
             </intent-filter>
             <!-- Required by the Nubia/Android 16 TTS settings before it enables its test button. -->
             <intent-filter>
@@ -52,3 +53,4 @@
         </activity>
     </application>
 </manifest>
+

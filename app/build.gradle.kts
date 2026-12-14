@@ -1,5 +1,6 @@
 plugins {
     id("com.android.application")
+    id("org.jetbrains.kotlin.android")
 }
 
 val releaseKeystorePath = providers.environmentVariable("POCKETTTS_KEYSTORE_PATH").orNull
@@ -16,7 +17,7 @@ val hasReleaseSigning = listOf(
 
 android {
     namespace = "org.pockettts.android.engine"
-    compileSdk = 37
+    compileSdk = 35
     // A CI/WSL build may provide a complete NDK outside the Android SDK.
     // Android Studio falls back to the version managed by the SDK.
     ndkVersion = requiredNdkVersion
@@ -29,12 +30,12 @@ android {
     }
 
     defaultConfig {
-        applicationId = "org.pockettts.android.engine"
+        applicationId = "io.github.rammierommeke.storycast"
         testInstrumentationRunner = "org.pockettts.android.engine.TtsIntegrationInstrumentation"
         minSdk = 26
         targetSdk = 35
-        versionCode = 34
-        versionName = "0.5.9"
+        versionCode = 1
+        versionName = "1.0.0"
         ndk { abiFilters += listOf("arm64-v8a") }
         externalNativeBuild {
             cmake { cppFlags += listOf("-std=c++17", "-O3") }
@@ -70,8 +71,11 @@ android {
 }
 
 dependencies {
-    implementation("com.ibm.icu:icu4j:79.1")
-    implementation("androidx.core:core-ktx:1.19.1")
-    implementation("androidx.appcompat:appcompat:1.8.0")
+    implementation("com.ibm.icu:icu4j:76.1")
+    implementation("androidx.core:core-ktx:1.15.0")
+    implementation("androidx.appcompat:appcompat:1.7.0")
     testImplementation("junit:junit:4.13.2")
 }
+
+ kotlin { jvmToolchain(17) }
+
