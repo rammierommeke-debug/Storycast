@@ -44,6 +44,7 @@ android {
 
     externalNativeBuild { cmake { path = file("src/main/cpp/CMakeLists.txt"); version = "3.22.1" } }
     buildFeatures { buildConfig = true }
+    testOptions { unitTests.isIncludeAndroidResources = true }
     bundle { language { enableSplit = false } }
     packaging { jniLibs.useLegacyPackaging = true }
     compileOptions {
@@ -75,6 +76,7 @@ dependencies {
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.appcompat:appcompat:1.7.0")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.14.1")
 }
 
  kotlin { jvmToolchain(17) }
