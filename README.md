@@ -21,8 +21,9 @@ bash scripts/prepare_android_native_deps.sh
 bash gradlew :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
 ```
 
-GitHub Actions runs tests, lint and native APK compilation on every push. Tags beginning with v publish StoryCast.apk and its SHA-256 checksum. The initial APK is debug-signed; it is not a Play Store production release. The CI reports establish parser/attribution correctness and compilation, not physical-device synthesis quality or performance.
+GitHub Actions runs tests, lint and native APK compilation on every push. Tags beginning with v publish StoryCast.apk and its SHA-256 checksum. Published APKs are release-signed using the persistent StoryCast key stored in GitHub Actions secrets. The CI reports establish parser/attribution correctness and compilation, not physical-device synthesis quality or performance.
 
 ## Credits and licensing
 
 The bundled MIT [Pocket TTS Android engine](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine) is imported at commit 65e82329f97c52b2e3266b766da8bffc24f60e64. StoryCast adds the book reader and casting interface. Original engine settings remain available in Voice studio. PocketTTS.cpp, Sonic, SentencePiece and ONNX Runtime retain their upstream notices; see THIRD_PARTY_NOTICES.md and vendor licences. Kyutai Pocket TTS model weights have separate terms in MODEL_LICENSE.md and VOICE_ATTRIBUTION.md. No model weights or personal recordings are distributed in this APK.
+
