@@ -39,7 +39,7 @@ class StoryActivity : Activity() {
             override fun onStart(id: String?) = Unit
             override fun onDone(id: String?) { main.post {
                 if (!dead && playing && id == request) {
-                    position++; savePosition(); speakNext()
+                    position++; savePosition(); render(); speakNext()
                 }
             } }
             @Deprecated("Android callback")
@@ -90,7 +90,7 @@ class StoryActivity : Activity() {
                 button("$speaker · ${selection?.substringAfter("::") ?: "default voice"}") { chooseVoice(speaker) }
             }
             label("Attribution uses English speech tags and straight/curly double quotes. Ambiguous speakers are labelled Dialogue. Tap a passage below to correct its speaker.")
-            button(if (playing) "Pause" else "Play / resume") { if (playing) { pause(); render() } else { playing = true; speakNext(); render() } }
+            button(if (playing) "Pause" else "Play / resume") { if (playing) { pause(); render() } else { playing = true; render(); speakNext() } }
             button("Restart book") { pause(); position = 0; savePosition(); render() }
             val seek = SeekBar(this).apply {
                 max = (passages.size - 1).coerceAtLeast(0); progress = position.coerceAtMost(max)
@@ -189,3 +189,4 @@ class StoryActivity : Activity() {
     override fun onStop() { pause(); super.onStop() }
     override fun onDestroy() { dead = true; pause(); tts?.shutdown(); worker.shutdownNow(); super.onDestroy() }
 }
+
